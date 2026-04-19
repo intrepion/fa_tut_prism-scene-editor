@@ -16,4 +16,37 @@ void main() {
       expect(scene.camera.zoom, 1.0);
     },
   );
+
+  test('updatePrismSceneDimensions changes only the dimension fields', () {
+    final scene = buildDefaultPrismScene();
+    final updated = updatePrismSceneDimensions(
+      scene,
+      width: 300,
+      height: 420,
+      depth: 120,
+    );
+
+    expect(updated.imageId, 'cereal-box-sheet');
+    expect(updated.prismDimensions.width, 300);
+    expect(updated.prismDimensions.height, 420);
+    expect(updated.prismDimensions.depth, 120);
+    expect(updated.camera.yawDegrees, 35);
+    expect(updated.camera.pitchDegrees, -20);
+    expect(updated.camera.zoom, 1.0);
+  });
+
+  test('updatePrismSceneCamera clamps zoom and preserves yaw and pitch', () {
+    final scene = buildDefaultPrismScene();
+    final updated = updatePrismSceneCamera(
+      scene,
+      yawDegrees: 40,
+      pitchDegrees: -10,
+      zoom: 4.0,
+    );
+
+    expect(updated.prismDimensions.width, 240);
+    expect(updated.camera.yawDegrees, 40);
+    expect(updated.camera.pitchDegrees, -10);
+    expect(updated.camera.zoom, 2.0);
+  });
 }
