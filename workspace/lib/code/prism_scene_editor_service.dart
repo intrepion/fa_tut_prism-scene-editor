@@ -20,13 +20,32 @@ PrismScene buildDefaultPrismScene() {
   );
 }
 
+double _clampZoom(double zoom) {
+  if (zoom < 0.5) {
+    return 0.5;
+  }
+  if (zoom > 2.0) {
+    return 2.0;
+  }
+  return zoom;
+}
+
 PrismScene updatePrismSceneDimensions(
   PrismScene scene, {
   required int width,
   required int height,
   required int depth,
 }) {
-  throw UnimplementedError();
+  return PrismScene(
+    imageId: scene.imageId,
+    faceSelectionMap: Map<String, String?>.from(scene.faceSelectionMap),
+    prismDimensions: PrismDimensions(
+      width: width,
+      height: height,
+      depth: depth,
+    ),
+    camera: scene.camera,
+  );
 }
 
 PrismScene updatePrismSceneCamera(
@@ -35,7 +54,16 @@ PrismScene updatePrismSceneCamera(
   required double pitchDegrees,
   required double zoom,
 }) {
-  throw UnimplementedError();
+  return PrismScene(
+    imageId: scene.imageId,
+    faceSelectionMap: Map<String, String?>.from(scene.faceSelectionMap),
+    prismDimensions: scene.prismDimensions,
+    camera: PrismCamera(
+      yawDegrees: yawDegrees,
+      pitchDegrees: pitchDegrees,
+      zoom: _clampZoom(zoom),
+    ),
+  );
 }
 
 String serializePrismScene(PrismScene scene) {
