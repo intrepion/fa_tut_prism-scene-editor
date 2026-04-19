@@ -49,4 +49,16 @@ void main() {
     expect(updated.camera.pitchDegrees, -10);
     expect(updated.camera.zoom, 2.0);
   });
+
+  test(
+    'serializePrismScene preserves the exact scene data in deterministic JSON',
+    () {
+      final scene = buildDefaultPrismScene();
+
+      expect(
+        serializePrismScene(scene),
+        '{"image_id":"cereal-box-sheet","face_selection_map":{"front":"front","back":null,"left":null,"right":"right","top":"top","bottom":null},"prism_dimensions":{"width":240,"height":360,"depth":90},"camera":{"yaw_degrees":35.0,"pitch_degrees":-20.0,"zoom":1.0}}',
+      );
+    },
+  );
 }
