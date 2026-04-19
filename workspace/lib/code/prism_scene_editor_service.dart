@@ -67,5 +67,25 @@ PrismScene updatePrismSceneCamera(
 }
 
 String serializePrismScene(PrismScene scene) {
-  throw UnimplementedError();
+  return jsonEncode({
+    'image_id': scene.imageId,
+    'face_selection_map': {
+      'front': scene.faceSelectionMap['front'],
+      'back': scene.faceSelectionMap['back'],
+      'left': scene.faceSelectionMap['left'],
+      'right': scene.faceSelectionMap['right'],
+      'top': scene.faceSelectionMap['top'],
+      'bottom': scene.faceSelectionMap['bottom'],
+    },
+    'prism_dimensions': {
+      'width': scene.prismDimensions.width,
+      'height': scene.prismDimensions.height,
+      'depth': scene.prismDimensions.depth,
+    },
+    'camera': {
+      'yaw_degrees': scene.camera.yawDegrees,
+      'pitch_degrees': scene.camera.pitchDegrees,
+      'zoom': scene.camera.zoom,
+    },
+  });
 }
